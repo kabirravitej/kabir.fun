@@ -1,0 +1,2796 @@
+{
+  "totalCases": 313,
+  "cases": [
+    {
+      "parts": [],
+      "archetype": "base",
+      "key": ""
+    },
+    {
+      "parts": [
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "thermal"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,thermal"
+    },
+    {
+      "parts": [
+        "claude",
+        "carbon"
+      ],
+      "archetype": "ai",
+      "key": "carbon,claude"
+    },
+    {
+      "parts": [
+        "grok",
+        "hover"
+      ],
+      "archetype": "ai",
+      "key": "grok,hover"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "napalm"
+      ],
+      "archetype": "ai",
+      "key": "napalm,perplexity"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "emp"
+      ],
+      "archetype": "ai",
+      "key": "emp,q_chip"
+    },
+    {
+      "parts": [
+        "n_core",
+        "sword"
+      ],
+      "archetype": "ai",
+      "key": "n_core,sword"
+    },
+    {
+      "parts": [
+        "gpu",
+        "sword"
+      ],
+      "archetype": "ai",
+      "key": "gpu,sword"
+    },
+    {
+      "parts": [
+        "ram",
+        "emp"
+      ],
+      "archetype": "ai",
+      "key": "emp,ram"
+    },
+    {
+      "parts": [
+        "laser",
+        "napalm"
+      ],
+      "archetype": "warrior",
+      "key": "laser,napalm"
+    },
+    {
+      "parts": [
+        "missile",
+        "hover"
+      ],
+      "archetype": "warrior",
+      "key": "hover,missile"
+    },
+    {
+      "parts": [
+        "sword",
+        "carbon"
+      ],
+      "archetype": "warrior",
+      "key": "carbon,sword"
+    },
+    {
+      "parts": [
+        "emp",
+        "thermal"
+      ],
+      "archetype": "warrior",
+      "key": "emp,thermal"
+    },
+    {
+      "parts": [
+        "shield",
+        "bio"
+      ],
+      "archetype": "warrior",
+      "key": "bio,shield"
+    },
+    {
+      "parts": [
+        "napalm",
+        "warp"
+      ],
+      "archetype": "warrior",
+      "key": "napalm,warp"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "lidar"
+      ],
+      "archetype": "tank",
+      "key": "lidar,t_legs"
+    },
+    {
+      "parts": [
+        "hover",
+        "booster"
+      ],
+      "archetype": "speedster",
+      "key": "booster,hover"
+    },
+    {
+      "parts": [
+        "treads",
+        "mic"
+      ],
+      "archetype": "tank",
+      "key": "mic,treads"
+    },
+    {
+      "parts": [
+        "wings",
+        "drill"
+      ],
+      "archetype": "tank",
+      "key": "drill,wings"
+    },
+    {
+      "parts": [
+        "m_legs",
+        "sub"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,sub"
+    },
+    {
+      "parts": [
+        "lidar",
+        "f1"
+      ],
+      "archetype": "stealth",
+      "key": "f1,lidar"
+    },
+    {
+      "parts": [
+        "radar",
+        "c_laser"
+      ],
+      "archetype": "stealth",
+      "key": "c_laser,radar"
+    },
+    {
+      "parts": [
+        "cryo",
+        "reactor"
+      ],
+      "archetype": "scientist",
+      "key": "cryo,reactor"
+    },
+    {
+      "parts": [
+        "booster",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "booster,jet"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "claude",
+        "m_legs"
+      ],
+      "archetype": "ai",
+      "key": "claude,gpt4,m_legs"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "grok",
+        "titan"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,grok,titan"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "perplexity",
+        "railgun"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,perplexity,railgun"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "q_chip",
+        "shield"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,q_chip,shield"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "n_core",
+        "emp"
+      ],
+      "archetype": "ai",
+      "key": "emp,gpt4,n_core"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "gpu",
+        "emp"
+      ],
+      "archetype": "ai",
+      "key": "emp,gpt4,gpu"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "ram",
+        "shield"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,ram,shield"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "laser",
+        "railgun"
+      ],
+      "archetype": "warrior",
+      "key": "gpt4,laser,railgun"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "missile",
+        "titan"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,missile,titan"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "sword",
+        "m_legs"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,m_legs,sword"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "emp",
+        "radar"
+      ],
+      "archetype": "ai",
+      "key": "emp,gpt4,radar"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "shield",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,plasma,shield"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "railgun",
+        "t_legs"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,railgun,t_legs"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "t_legs",
+        "mic"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,mic,t_legs"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "hover",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,hover,sub"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "treads",
+        "thermal"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,thermal,treads"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "wings",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "gpt4,warp,wings"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "m_legs",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "f1,gpt4,m_legs"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "lidar",
+        "jet"
+      ],
+      "archetype": "ai",
+      "key": "gpt4,jet,lidar"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "radar",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,gpt4,radar"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "cryo",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,cryo,gpt4"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "booster",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "booster,drill,gpt4"
+    },
+    {
+      "parts": [
+        "claude",
+        "grok",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "claude,grok,lidar"
+    },
+    {
+      "parts": [
+        "claude",
+        "perplexity",
+        "carbon"
+      ],
+      "archetype": "ai",
+      "key": "carbon,claude,perplexity"
+    },
+    {
+      "parts": [
+        "claude",
+        "q_chip",
+        "treads"
+      ],
+      "archetype": "ai",
+      "key": "claude,q_chip,treads"
+    },
+    {
+      "parts": [
+        "claude",
+        "n_core",
+        "titan"
+      ],
+      "archetype": "ai",
+      "key": "claude,n_core,titan"
+    },
+    {
+      "parts": [
+        "claude",
+        "gpu",
+        "titan"
+      ],
+      "archetype": "ai",
+      "key": "claude,gpu,titan"
+    },
+    {
+      "parts": [
+        "claude",
+        "ram",
+        "treads"
+      ],
+      "archetype": "ai",
+      "key": "claude,ram,treads"
+    },
+    {
+      "parts": [
+        "claude",
+        "laser",
+        "carbon"
+      ],
+      "archetype": "ai",
+      "key": "carbon,claude,laser"
+    },
+    {
+      "parts": [
+        "claude",
+        "missile",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "claude,lidar,missile"
+    },
+    {
+      "parts": [
+        "claude",
+        "sword",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "claude,nano,sword"
+    },
+    {
+      "parts": [
+        "claude",
+        "emp",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "claude,emp,plasma"
+    },
+    {
+      "parts": [
+        "claude",
+        "shield",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "claude,shield,warp"
+    },
+    {
+      "parts": [
+        "claude",
+        "railgun",
+        "m_legs"
+      ],
+      "archetype": "ai",
+      "key": "claude,m_legs,railgun"
+    },
+    {
+      "parts": [
+        "claude",
+        "t_legs",
+        "reactor"
+      ],
+      "archetype": "ai",
+      "key": "claude,reactor,t_legs"
+    },
+    {
+      "parts": [
+        "claude",
+        "titan",
+        "wings"
+      ],
+      "archetype": "tank",
+      "key": "claude,titan,wings"
+    },
+    {
+      "parts": [
+        "claude",
+        "treads",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,claude,treads"
+    },
+    {
+      "parts": [
+        "claude",
+        "carbon",
+        "radar"
+      ],
+      "archetype": "ai",
+      "key": "carbon,claude,radar"
+    },
+    {
+      "parts": [
+        "claude",
+        "cam",
+        "thermal"
+      ],
+      "archetype": "stealth",
+      "key": "cam,claude,thermal"
+    },
+    {
+      "parts": [
+        "claude",
+        "mic",
+        "c_laser"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,claude,mic"
+    },
+    {
+      "parts": [
+        "claude",
+        "radar",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "claude,f1,radar"
+    },
+    {
+      "parts": [
+        "claude",
+        "cryo",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "claude,cryo,drill"
+    },
+    {
+      "parts": [
+        "claude",
+        "f1",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "claude,f1,jet"
+    },
+    {
+      "parts": [
+        "grok",
+        "perplexity",
+        "reactor"
+      ],
+      "archetype": "ai",
+      "key": "grok,perplexity,reactor"
+    },
+    {
+      "parts": [
+        "grok",
+        "q_chip",
+        "c_laser"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,grok,q_chip"
+    },
+    {
+      "parts": [
+        "grok",
+        "n_core",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "grok,n_core,nano"
+    },
+    {
+      "parts": [
+        "grok",
+        "gpu",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "gpu,grok,nano"
+    },
+    {
+      "parts": [
+        "grok",
+        "ram",
+        "c_laser"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,grok,ram"
+    },
+    {
+      "parts": [
+        "grok",
+        "laser",
+        "reactor"
+      ],
+      "archetype": "ai",
+      "key": "grok,laser,reactor"
+    },
+    {
+      "parts": [
+        "grok",
+        "missile",
+        "booster"
+      ],
+      "archetype": "ai",
+      "key": "booster,grok,missile"
+    },
+    {
+      "parts": [
+        "grok",
+        "sword",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "drill,grok,sword"
+    },
+    {
+      "parts": [
+        "grok",
+        "shield",
+        "hover"
+      ],
+      "archetype": "ai",
+      "key": "grok,hover,shield"
+    },
+    {
+      "parts": [
+        "grok",
+        "napalm",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "grok,lidar,napalm"
+    },
+    {
+      "parts": [
+        "grok",
+        "railgun",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,grok,railgun"
+    },
+    {
+      "parts": [
+        "grok",
+        "hover",
+        "treads"
+      ],
+      "archetype": "tank",
+      "key": "grok,hover,treads"
+    },
+    {
+      "parts": [
+        "grok",
+        "titan",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,grok,titan"
+    },
+    {
+      "parts": [
+        "grok",
+        "wings",
+        "cam"
+      ],
+      "archetype": "ai",
+      "key": "cam,grok,wings"
+    },
+    {
+      "parts": [
+        "grok",
+        "carbon",
+        "jet"
+      ],
+      "archetype": "ai",
+      "key": "carbon,grok,jet"
+    },
+    {
+      "parts": [
+        "grok",
+        "cam",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "cam,f1,grok"
+    },
+    {
+      "parts": [
+        "grok",
+        "mic",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "grok,mic,warp"
+    },
+    {
+      "parts": [
+        "grok",
+        "nano",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "grok,nano,sub"
+    },
+    {
+      "parts": [
+        "grok",
+        "bio",
+        "plasma"
+      ],
+      "archetype": "scientist",
+      "key": "bio,grok,plasma"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "q_chip",
+        "missile"
+      ],
+      "archetype": "ai",
+      "key": "missile,perplexity,q_chip"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "n_core",
+        "laser"
+      ],
+      "archetype": "ai",
+      "key": "laser,n_core,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "gpu",
+        "laser"
+      ],
+      "archetype": "ai",
+      "key": "gpu,laser,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "ram",
+        "missile"
+      ],
+      "archetype": "ai",
+      "key": "missile,perplexity,ram"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "laser",
+        "emp"
+      ],
+      "archetype": "warrior",
+      "key": "emp,laser,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "missile",
+        "railgun"
+      ],
+      "archetype": "warrior",
+      "key": "missile,perplexity,railgun"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "sword",
+        "treads"
+      ],
+      "archetype": "ai",
+      "key": "perplexity,sword,treads"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "emp",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "emp,lidar,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "shield",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,perplexity,shield"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "napalm",
+        "jet"
+      ],
+      "archetype": "ai",
+      "key": "jet,napalm,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "t_legs",
+        "m_legs"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,perplexity,t_legs"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "hover",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,hover,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "treads",
+        "cam"
+      ],
+      "archetype": "ai",
+      "key": "cam,perplexity,treads"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "wings",
+        "f1"
+      ],
+      "archetype": "speedster",
+      "key": "f1,perplexity,wings"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "m_legs",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "m_legs,perplexity,plasma"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "lidar",
+        "booster"
+      ],
+      "archetype": "ai",
+      "key": "booster,lidar,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "thermal",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "perplexity,thermal,warp"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "c_laser",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,drill,perplexity"
+    },
+    {
+      "parts": [
+        "perplexity",
+        "booster",
+        "sub"
+      ],
+      "archetype": "speedster",
+      "key": "booster,perplexity,sub"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "n_core",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "lidar,n_core,q_chip"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "gpu",
+        "lidar"
+      ],
+      "archetype": "ai",
+      "key": "gpu,lidar,q_chip"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "ram",
+        "mic"
+      ],
+      "archetype": "ai",
+      "key": "mic,q_chip,ram"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "laser",
+        "radar"
+      ],
+      "archetype": "ai",
+      "key": "laser,q_chip,radar"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "missile",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,missile,q_chip"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "sword",
+        "booster"
+      ],
+      "archetype": "ai",
+      "key": "booster,q_chip,sword"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "emp",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "emp,q_chip,warp"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "napalm",
+        "wings"
+      ],
+      "archetype": "ai",
+      "key": "napalm,q_chip,wings"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "railgun",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "nano,q_chip,railgun"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "t_legs",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "jet,q_chip,t_legs"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "titan",
+        "thermal"
+      ],
+      "archetype": "ai",
+      "key": "q_chip,thermal,titan"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "treads",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "drill,q_chip,treads"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "carbon",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "carbon,plasma,q_chip"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "cam",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,cam,q_chip"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "mic",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "mic,q_chip,sub"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "nano",
+        "reactor"
+      ],
+      "archetype": "scientist",
+      "key": "nano,q_chip,reactor"
+    },
+    {
+      "parts": [
+        "q_chip",
+        "reactor",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "f1,q_chip,reactor"
+    },
+    {
+      "parts": [
+        "n_core",
+        "gpu",
+        "ram"
+      ],
+      "archetype": "ai",
+      "key": "gpu,n_core,ram"
+    },
+    {
+      "parts": [
+        "n_core",
+        "ram",
+        "laser"
+      ],
+      "archetype": "ai",
+      "key": "laser,n_core,ram"
+    },
+    {
+      "parts": [
+        "n_core",
+        "laser",
+        "sword"
+      ],
+      "archetype": "warrior",
+      "key": "laser,n_core,sword"
+    },
+    {
+      "parts": [
+        "n_core",
+        "missile",
+        "napalm"
+      ],
+      "archetype": "warrior",
+      "key": "missile,n_core,napalm"
+    },
+    {
+      "parts": [
+        "n_core",
+        "sword",
+        "titan"
+      ],
+      "archetype": "ai",
+      "key": "n_core,sword,titan"
+    },
+    {
+      "parts": [
+        "n_core",
+        "emp",
+        "cam"
+      ],
+      "archetype": "ai",
+      "key": "cam,emp,n_core"
+    },
+    {
+      "parts": [
+        "n_core",
+        "shield",
+        "c_laser"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,n_core,shield"
+    },
+    {
+      "parts": [
+        "n_core",
+        "napalm",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "f1,n_core,napalm"
+    },
+    {
+      "parts": [
+        "n_core",
+        "t_legs",
+        "carbon"
+      ],
+      "archetype": "tank",
+      "key": "carbon,n_core,t_legs"
+    },
+    {
+      "parts": [
+        "n_core",
+        "hover",
+        "reactor"
+      ],
+      "archetype": "ai",
+      "key": "hover,n_core,reactor"
+    },
+    {
+      "parts": [
+        "n_core",
+        "treads",
+        "m_legs"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,n_core,treads"
+    },
+    {
+      "parts": [
+        "n_core",
+        "wings",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "n_core,sub,wings"
+    },
+    {
+      "parts": [
+        "n_core",
+        "m_legs",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,m_legs,n_core"
+    },
+    {
+      "parts": [
+        "n_core",
+        "lidar",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "lidar,n_core,plasma"
+    },
+    {
+      "parts": [
+        "n_core",
+        "thermal",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "drill,n_core,thermal"
+    },
+    {
+      "parts": [
+        "n_core",
+        "c_laser",
+        "jet"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,jet,n_core"
+    },
+    {
+      "parts": [
+        "n_core",
+        "plasma",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "n_core,plasma,warp"
+    },
+    {
+      "parts": [
+        "gpu",
+        "ram",
+        "mic"
+      ],
+      "archetype": "ai",
+      "key": "gpu,mic,ram"
+    },
+    {
+      "parts": [
+        "gpu",
+        "laser",
+        "radar"
+      ],
+      "archetype": "ai",
+      "key": "gpu,laser,radar"
+    },
+    {
+      "parts": [
+        "gpu",
+        "missile",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,gpu,missile"
+    },
+    {
+      "parts": [
+        "gpu",
+        "sword",
+        "booster"
+      ],
+      "archetype": "ai",
+      "key": "booster,gpu,sword"
+    },
+    {
+      "parts": [
+        "gpu",
+        "emp",
+        "warp"
+      ],
+      "archetype": "ai",
+      "key": "emp,gpu,warp"
+    },
+    {
+      "parts": [
+        "gpu",
+        "napalm",
+        "wings"
+      ],
+      "archetype": "ai",
+      "key": "gpu,napalm,wings"
+    },
+    {
+      "parts": [
+        "gpu",
+        "railgun",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "gpu,nano,railgun"
+    },
+    {
+      "parts": [
+        "gpu",
+        "t_legs",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "gpu,jet,t_legs"
+    },
+    {
+      "parts": [
+        "gpu",
+        "titan",
+        "thermal"
+      ],
+      "archetype": "ai",
+      "key": "gpu,thermal,titan"
+    },
+    {
+      "parts": [
+        "gpu",
+        "treads",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "drill,gpu,treads"
+    },
+    {
+      "parts": [
+        "gpu",
+        "carbon",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "carbon,gpu,plasma"
+    },
+    {
+      "parts": [
+        "gpu",
+        "cam",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,cam,gpu"
+    },
+    {
+      "parts": [
+        "gpu",
+        "mic",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "gpu,mic,sub"
+    },
+    {
+      "parts": [
+        "gpu",
+        "nano",
+        "reactor"
+      ],
+      "archetype": "scientist",
+      "key": "gpu,nano,reactor"
+    },
+    {
+      "parts": [
+        "gpu",
+        "reactor",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "f1,gpu,reactor"
+    },
+    {
+      "parts": [
+        "ram",
+        "laser",
+        "missile"
+      ],
+      "archetype": "warrior",
+      "key": "laser,missile,ram"
+    },
+    {
+      "parts": [
+        "ram",
+        "missile",
+        "shield"
+      ],
+      "archetype": "warrior",
+      "key": "missile,ram,shield"
+    },
+    {
+      "parts": [
+        "ram",
+        "sword",
+        "hover"
+      ],
+      "archetype": "ai",
+      "key": "hover,ram,sword"
+    },
+    {
+      "parts": [
+        "ram",
+        "emp",
+        "m_legs"
+      ],
+      "archetype": "ai",
+      "key": "emp,m_legs,ram"
+    },
+    {
+      "parts": [
+        "ram",
+        "shield",
+        "nano"
+      ],
+      "archetype": "ai",
+      "key": "nano,ram,shield"
+    },
+    {
+      "parts": [
+        "ram",
+        "napalm",
+        "sub"
+      ],
+      "archetype": "ai",
+      "key": "napalm,ram,sub"
+    },
+    {
+      "parts": [
+        "ram",
+        "t_legs",
+        "wings"
+      ],
+      "archetype": "speedster",
+      "key": "ram,t_legs,wings"
+    },
+    {
+      "parts": [
+        "ram",
+        "hover",
+        "cryo"
+      ],
+      "archetype": "ai",
+      "key": "cryo,hover,ram"
+    },
+    {
+      "parts": [
+        "ram",
+        "treads",
+        "carbon"
+      ],
+      "archetype": "tank",
+      "key": "carbon,ram,treads"
+    },
+    {
+      "parts": [
+        "ram",
+        "wings",
+        "booster"
+      ],
+      "archetype": "speedster",
+      "key": "booster,ram,wings"
+    },
+    {
+      "parts": [
+        "ram",
+        "m_legs",
+        "reactor"
+      ],
+      "archetype": "ai",
+      "key": "m_legs,ram,reactor"
+    },
+    {
+      "parts": [
+        "ram",
+        "lidar",
+        "bio"
+      ],
+      "archetype": "ai",
+      "key": "bio,lidar,ram"
+    },
+    {
+      "parts": [
+        "ram",
+        "thermal",
+        "jet"
+      ],
+      "archetype": "ai",
+      "key": "jet,ram,thermal"
+    },
+    {
+      "parts": [
+        "ram",
+        "c_laser",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "c_laser,f1,ram"
+    },
+    {
+      "parts": [
+        "ram",
+        "plasma",
+        "drill"
+      ],
+      "archetype": "ai",
+      "key": "drill,plasma,ram"
+    },
+    {
+      "parts": [
+        "laser",
+        "missile",
+        "thermal"
+      ],
+      "archetype": "warrior",
+      "key": "laser,missile,thermal"
+    },
+    {
+      "parts": [
+        "laser",
+        "sword",
+        "cryo"
+      ],
+      "archetype": "warrior",
+      "key": "cryo,laser,sword"
+    },
+    {
+      "parts": [
+        "laser",
+        "emp",
+        "sub"
+      ],
+      "archetype": "warrior",
+      "key": "emp,laser,sub"
+    },
+    {
+      "parts": [
+        "laser",
+        "napalm",
+        "t_legs"
+      ],
+      "archetype": "warrior",
+      "key": "laser,napalm,t_legs"
+    },
+    {
+      "parts": [
+        "laser",
+        "railgun",
+        "lidar"
+      ],
+      "archetype": "warrior",
+      "key": "laser,lidar,railgun"
+    },
+    {
+      "parts": [
+        "laser",
+        "t_legs",
+        "plasma"
+      ],
+      "archetype": "warrior",
+      "key": "laser,plasma,t_legs"
+    },
+    {
+      "parts": [
+        "laser",
+        "titan",
+        "m_legs"
+      ],
+      "archetype": "tank",
+      "key": "laser,m_legs,titan"
+    },
+    {
+      "parts": [
+        "laser",
+        "treads",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,laser,treads"
+    },
+    {
+      "parts": [
+        "laser",
+        "carbon",
+        "c_laser"
+      ],
+      "archetype": "warrior",
+      "key": "c_laser,carbon,laser"
+    },
+    {
+      "parts": [
+        "laser",
+        "cam",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "cam,laser,nano"
+    },
+    {
+      "parts": [
+        "laser",
+        "mic",
+        "reactor"
+      ],
+      "archetype": "warrior",
+      "key": "laser,mic,reactor"
+    },
+    {
+      "parts": [
+        "laser",
+        "radar",
+        "drill"
+      ],
+      "archetype": "warrior",
+      "key": "drill,laser,radar"
+    },
+    {
+      "parts": [
+        "laser",
+        "reactor",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,laser,reactor"
+    },
+    {
+      "parts": [
+        "laser",
+        "f1",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "f1,laser,warp"
+    },
+    {
+      "parts": [
+        "missile",
+        "emp",
+        "shield"
+      ],
+      "archetype": "warrior",
+      "key": "emp,missile,shield"
+    },
+    {
+      "parts": [
+        "missile",
+        "shield",
+        "treads"
+      ],
+      "archetype": "warrior",
+      "key": "missile,shield,treads"
+    },
+    {
+      "parts": [
+        "missile",
+        "napalm",
+        "thermal"
+      ],
+      "archetype": "warrior",
+      "key": "missile,napalm,thermal"
+    },
+    {
+      "parts": [
+        "missile",
+        "railgun",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,missile,railgun"
+    },
+    {
+      "parts": [
+        "missile",
+        "hover",
+        "carbon"
+      ],
+      "archetype": "tank",
+      "key": "carbon,hover,missile"
+    },
+    {
+      "parts": [
+        "missile",
+        "titan",
+        "bio"
+      ],
+      "archetype": "warrior",
+      "key": "bio,missile,titan"
+    },
+    {
+      "parts": [
+        "missile",
+        "wings",
+        "mic"
+      ],
+      "archetype": "warrior",
+      "key": "mic,missile,wings"
+    },
+    {
+      "parts": [
+        "missile",
+        "carbon",
+        "warp"
+      ],
+      "archetype": "warrior",
+      "key": "carbon,missile,warp"
+    },
+    {
+      "parts": [
+        "missile",
+        "cam",
+        "drill"
+      ],
+      "archetype": "warrior",
+      "key": "cam,drill,missile"
+    },
+    {
+      "parts": [
+        "missile",
+        "thermal",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "missile,nano,thermal"
+    },
+    {
+      "parts": [
+        "missile",
+        "nano",
+        "jet"
+      ],
+      "archetype": "warrior",
+      "key": "jet,missile,nano"
+    },
+    {
+      "parts": [
+        "missile",
+        "bio",
+        "sub"
+      ],
+      "archetype": "warrior",
+      "key": "bio,missile,sub"
+    },
+    {
+      "parts": [
+        "sword",
+        "emp",
+        "treads"
+      ],
+      "archetype": "warrior",
+      "key": "emp,sword,treads"
+    },
+    {
+      "parts": [
+        "sword",
+        "shield",
+        "mic"
+      ],
+      "archetype": "warrior",
+      "key": "mic,shield,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "napalm",
+        "bio"
+      ],
+      "archetype": "warrior",
+      "key": "bio,napalm,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "t_legs",
+        "hover"
+      ],
+      "archetype": "speedster",
+      "key": "hover,sword,t_legs"
+    },
+    {
+      "parts": [
+        "sword",
+        "hover",
+        "radar"
+      ],
+      "archetype": "warrior",
+      "key": "hover,radar,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "titan",
+        "drill"
+      ],
+      "archetype": "warrior",
+      "key": "drill,sword,titan"
+    },
+    {
+      "parts": [
+        "sword",
+        "wings",
+        "reactor"
+      ],
+      "archetype": "warrior",
+      "key": "reactor,sword,wings"
+    },
+    {
+      "parts": [
+        "sword",
+        "m_legs",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "m_legs,nano,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "lidar",
+        "c_laser"
+      ],
+      "archetype": "warrior",
+      "key": "c_laser,lidar,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "thermal",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,sword,thermal"
+    },
+    {
+      "parts": [
+        "sword",
+        "c_laser",
+        "plasma"
+      ],
+      "archetype": "scientist",
+      "key": "c_laser,plasma,sword"
+    },
+    {
+      "parts": [
+        "sword",
+        "plasma",
+        "sub"
+      ],
+      "archetype": "warrior",
+      "key": "plasma,sub,sword"
+    },
+    {
+      "parts": [
+        "emp",
+        "shield",
+        "thermal"
+      ],
+      "archetype": "warrior",
+      "key": "emp,shield,thermal"
+    },
+    {
+      "parts": [
+        "emp",
+        "napalm",
+        "plasma"
+      ],
+      "archetype": "warrior",
+      "key": "emp,napalm,plasma"
+    },
+    {
+      "parts": [
+        "emp",
+        "t_legs",
+        "titan"
+      ],
+      "archetype": "tank",
+      "key": "emp,t_legs,titan"
+    },
+    {
+      "parts": [
+        "emp",
+        "hover",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "emp,hover,nano"
+    },
+    {
+      "parts": [
+        "emp",
+        "titan",
+        "warp"
+      ],
+      "archetype": "warrior",
+      "key": "emp,titan,warp"
+    },
+    {
+      "parts": [
+        "emp",
+        "wings",
+        "bio"
+      ],
+      "archetype": "warrior",
+      "key": "bio,emp,wings"
+    },
+    {
+      "parts": [
+        "emp",
+        "m_legs",
+        "c_laser"
+      ],
+      "archetype": "warrior",
+      "key": "c_laser,emp,m_legs"
+    },
+    {
+      "parts": [
+        "emp",
+        "lidar",
+        "cryo"
+      ],
+      "archetype": "warrior",
+      "key": "cryo,emp,lidar"
+    },
+    {
+      "parts": [
+        "emp",
+        "thermal",
+        "sub"
+      ],
+      "archetype": "warrior",
+      "key": "emp,sub,thermal"
+    },
+    {
+      "parts": [
+        "emp",
+        "c_laser",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,c_laser,emp"
+    },
+    {
+      "parts": [
+        "emp",
+        "plasma",
+        "f1"
+      ],
+      "archetype": "warrior",
+      "key": "emp,f1,plasma"
+    },
+    {
+      "parts": [
+        "shield",
+        "napalm",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "nano,napalm,shield"
+    },
+    {
+      "parts": [
+        "shield",
+        "railgun",
+        "f1"
+      ],
+      "archetype": "warrior",
+      "key": "f1,railgun,shield"
+    },
+    {
+      "parts": [
+        "shield",
+        "hover",
+        "cam"
+      ],
+      "archetype": "warrior",
+      "key": "cam,hover,shield"
+    },
+    {
+      "parts": [
+        "shield",
+        "titan",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,shield,titan"
+    },
+    {
+      "parts": [
+        "shield",
+        "wings",
+        "radar"
+      ],
+      "archetype": "warrior",
+      "key": "radar,shield,wings"
+    },
+    {
+      "parts": [
+        "shield",
+        "m_legs",
+        "lidar"
+      ],
+      "archetype": "warrior",
+      "key": "lidar,m_legs,shield"
+    },
+    {
+      "parts": [
+        "shield",
+        "lidar",
+        "mic"
+      ],
+      "archetype": "stealth",
+      "key": "lidar,mic,shield"
+    },
+    {
+      "parts": [
+        "shield",
+        "thermal",
+        "cryo"
+      ],
+      "archetype": "warrior",
+      "key": "cryo,shield,thermal"
+    },
+    {
+      "parts": [
+        "shield",
+        "nano",
+        "warp"
+      ],
+      "archetype": "warrior",
+      "key": "nano,shield,warp"
+    },
+    {
+      "parts": [
+        "shield",
+        "bio",
+        "jet"
+      ],
+      "archetype": "warrior",
+      "key": "bio,jet,shield"
+    },
+    {
+      "parts": [
+        "napalm",
+        "railgun",
+        "lidar"
+      ],
+      "archetype": "warrior",
+      "key": "lidar,napalm,railgun"
+    },
+    {
+      "parts": [
+        "napalm",
+        "t_legs",
+        "plasma"
+      ],
+      "archetype": "warrior",
+      "key": "napalm,plasma,t_legs"
+    },
+    {
+      "parts": [
+        "napalm",
+        "titan",
+        "m_legs"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,napalm,titan"
+    },
+    {
+      "parts": [
+        "napalm",
+        "treads",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,napalm,treads"
+    },
+    {
+      "parts": [
+        "napalm",
+        "carbon",
+        "c_laser"
+      ],
+      "archetype": "warrior",
+      "key": "c_laser,carbon,napalm"
+    },
+    {
+      "parts": [
+        "napalm",
+        "cam",
+        "nano"
+      ],
+      "archetype": "warrior",
+      "key": "cam,nano,napalm"
+    },
+    {
+      "parts": [
+        "napalm",
+        "mic",
+        "reactor"
+      ],
+      "archetype": "warrior",
+      "key": "mic,napalm,reactor"
+    },
+    {
+      "parts": [
+        "napalm",
+        "radar",
+        "drill"
+      ],
+      "archetype": "warrior",
+      "key": "drill,napalm,radar"
+    },
+    {
+      "parts": [
+        "napalm",
+        "reactor",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,napalm,reactor"
+    },
+    {
+      "parts": [
+        "napalm",
+        "f1",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "f1,napalm,warp"
+    },
+    {
+      "parts": [
+        "railgun",
+        "hover",
+        "cam"
+      ],
+      "archetype": "warrior",
+      "key": "cam,hover,railgun"
+    },
+    {
+      "parts": [
+        "railgun",
+        "titan",
+        "booster"
+      ],
+      "archetype": "warrior",
+      "key": "booster,railgun,titan"
+    },
+    {
+      "parts": [
+        "railgun",
+        "wings",
+        "radar"
+      ],
+      "archetype": "warrior",
+      "key": "radar,railgun,wings"
+    },
+    {
+      "parts": [
+        "railgun",
+        "m_legs",
+        "lidar"
+      ],
+      "archetype": "warrior",
+      "key": "lidar,m_legs,railgun"
+    },
+    {
+      "parts": [
+        "railgun",
+        "lidar",
+        "mic"
+      ],
+      "archetype": "stealth",
+      "key": "lidar,mic,railgun"
+    },
+    {
+      "parts": [
+        "railgun",
+        "thermal",
+        "cryo"
+      ],
+      "archetype": "warrior",
+      "key": "cryo,railgun,thermal"
+    },
+    {
+      "parts": [
+        "railgun",
+        "nano",
+        "warp"
+      ],
+      "archetype": "warrior",
+      "key": "nano,railgun,warp"
+    },
+    {
+      "parts": [
+        "railgun",
+        "bio",
+        "jet"
+      ],
+      "archetype": "warrior",
+      "key": "bio,jet,railgun"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "hover",
+        "thermal"
+      ],
+      "archetype": "speedster",
+      "key": "hover,t_legs,thermal"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "titan",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "jet,t_legs,titan"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "wings",
+        "cryo"
+      ],
+      "archetype": "speedster",
+      "key": "cryo,t_legs,wings"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "m_legs",
+        "radar"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,radar,t_legs"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "lidar",
+        "nano"
+      ],
+      "archetype": "tank",
+      "key": "lidar,nano,t_legs"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "thermal",
+        "plasma"
+      ],
+      "archetype": "tank",
+      "key": "plasma,t_legs,thermal"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "c_laser",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,c_laser,t_legs"
+    },
+    {
+      "parts": [
+        "t_legs",
+        "plasma",
+        "booster"
+      ],
+      "archetype": "speedster",
+      "key": "booster,plasma,t_legs"
+    },
+    {
+      "parts": [
+        "hover",
+        "titan",
+        "cryo"
+      ],
+      "archetype": "tank",
+      "key": "cryo,hover,titan"
+    },
+    {
+      "parts": [
+        "hover",
+        "wings",
+        "cam"
+      ],
+      "archetype": "speedster",
+      "key": "cam,hover,wings"
+    },
+    {
+      "parts": [
+        "hover",
+        "carbon",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "carbon,hover,jet"
+    },
+    {
+      "parts": [
+        "hover",
+        "cam",
+        "f1"
+      ],
+      "archetype": "speedster",
+      "key": "cam,f1,hover"
+    },
+    {
+      "parts": [
+        "hover",
+        "mic",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "hover,mic,warp"
+    },
+    {
+      "parts": [
+        "hover",
+        "nano",
+        "sub"
+      ],
+      "archetype": "tank",
+      "key": "hover,nano,sub"
+    },
+    {
+      "parts": [
+        "hover",
+        "bio",
+        "plasma"
+      ],
+      "archetype": "scientist",
+      "key": "bio,hover,plasma"
+    },
+    {
+      "parts": [
+        "titan",
+        "treads",
+        "lidar"
+      ],
+      "archetype": "tank",
+      "key": "lidar,titan,treads"
+    },
+    {
+      "parts": [
+        "titan",
+        "wings",
+        "jet"
+      ],
+      "archetype": "speedster",
+      "key": "jet,titan,wings"
+    },
+    {
+      "parts": [
+        "titan",
+        "m_legs",
+        "booster"
+      ],
+      "archetype": "tank",
+      "key": "booster,m_legs,titan"
+    },
+    {
+      "parts": [
+        "titan",
+        "lidar",
+        "sub"
+      ],
+      "archetype": "tank",
+      "key": "lidar,sub,titan"
+    },
+    {
+      "parts": [
+        "titan",
+        "radar",
+        "nano"
+      ],
+      "archetype": "tank",
+      "key": "nano,radar,titan"
+    },
+    {
+      "parts": [
+        "titan",
+        "c_laser",
+        "warp"
+      ],
+      "archetype": "tank",
+      "key": "c_laser,titan,warp"
+    },
+    {
+      "parts": [
+        "titan",
+        "booster",
+        "f1"
+      ],
+      "archetype": "speedster",
+      "key": "booster,f1,titan"
+    },
+    {
+      "parts": [
+        "treads",
+        "wings",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "treads,warp,wings"
+    },
+    {
+      "parts": [
+        "treads",
+        "m_legs",
+        "f1"
+      ],
+      "archetype": "tank",
+      "key": "f1,m_legs,treads"
+    },
+    {
+      "parts": [
+        "treads",
+        "lidar",
+        "jet"
+      ],
+      "archetype": "tank",
+      "key": "jet,lidar,treads"
+    },
+    {
+      "parts": [
+        "treads",
+        "radar",
+        "cryo"
+      ],
+      "archetype": "tank",
+      "key": "cryo,radar,treads"
+    },
+    {
+      "parts": [
+        "treads",
+        "cryo",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,cryo,treads"
+    },
+    {
+      "parts": [
+        "treads",
+        "booster",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "booster,drill,treads"
+    },
+    {
+      "parts": [
+        "wings",
+        "m_legs",
+        "mic"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,mic,wings"
+    },
+    {
+      "parts": [
+        "wings",
+        "lidar",
+        "thermal"
+      ],
+      "archetype": "stealth",
+      "key": "lidar,thermal,wings"
+    },
+    {
+      "parts": [
+        "wings",
+        "thermal",
+        "reactor"
+      ],
+      "archetype": "tank",
+      "key": "reactor,thermal,wings"
+    },
+    {
+      "parts": [
+        "wings",
+        "c_laser",
+        "cryo"
+      ],
+      "archetype": "scientist",
+      "key": "c_laser,cryo,wings"
+    },
+    {
+      "parts": [
+        "wings",
+        "bio",
+        "drill"
+      ],
+      "archetype": "tank",
+      "key": "bio,drill,wings"
+    },
+    {
+      "parts": [
+        "carbon",
+        "m_legs",
+        "bio"
+      ],
+      "archetype": "tank",
+      "key": "bio,carbon,m_legs"
+    },
+    {
+      "parts": [
+        "carbon",
+        "lidar",
+        "plasma"
+      ],
+      "archetype": "tank",
+      "key": "carbon,lidar,plasma"
+    },
+    {
+      "parts": [
+        "carbon",
+        "thermal",
+        "drill"
+      ],
+      "archetype": "tank",
+      "key": "carbon,drill,thermal"
+    },
+    {
+      "parts": [
+        "carbon",
+        "c_laser",
+        "jet"
+      ],
+      "archetype": "tank",
+      "key": "c_laser,carbon,jet"
+    },
+    {
+      "parts": [
+        "carbon",
+        "plasma",
+        "warp"
+      ],
+      "archetype": "tank",
+      "key": "carbon,plasma,warp"
+    },
+    {
+      "parts": [
+        "m_legs",
+        "lidar",
+        "mic"
+      ],
+      "archetype": "stealth",
+      "key": "lidar,m_legs,mic"
+    },
+    {
+      "parts": [
+        "m_legs",
+        "thermal",
+        "cryo"
+      ],
+      "archetype": "tank",
+      "key": "cryo,m_legs,thermal"
+    },
+    {
+      "parts": [
+        "m_legs",
+        "nano",
+        "warp"
+      ],
+      "archetype": "tank",
+      "key": "m_legs,nano,warp"
+    },
+    {
+      "parts": [
+        "m_legs",
+        "bio",
+        "jet"
+      ],
+      "archetype": "tank",
+      "key": "bio,jet,m_legs"
+    },
+    {
+      "parts": [
+        "cam",
+        "lidar",
+        "plasma"
+      ],
+      "archetype": "stealth",
+      "key": "cam,lidar,plasma"
+    },
+    {
+      "parts": [
+        "cam",
+        "thermal",
+        "drill"
+      ],
+      "archetype": "stealth",
+      "key": "cam,drill,thermal"
+    },
+    {
+      "parts": [
+        "cam",
+        "c_laser",
+        "jet"
+      ],
+      "archetype": "stealth",
+      "key": "c_laser,cam,jet"
+    },
+    {
+      "parts": [
+        "cam",
+        "plasma",
+        "warp"
+      ],
+      "archetype": "stealth",
+      "key": "cam,plasma,warp"
+    },
+    {
+      "parts": [
+        "lidar",
+        "thermal",
+        "c_laser"
+      ],
+      "archetype": "stealth",
+      "key": "c_laser,lidar,thermal"
+    },
+    {
+      "parts": [
+        "lidar",
+        "nano",
+        "drill"
+      ],
+      "archetype": "stealth",
+      "key": "drill,lidar,nano"
+    },
+    {
+      "parts": [
+        "lidar",
+        "bio",
+        "f1"
+      ],
+      "archetype": "stealth",
+      "key": "bio,f1,lidar"
+    },
+    {
+      "parts": [
+        "mic",
+        "thermal",
+        "booster"
+      ],
+      "archetype": "stealth",
+      "key": "booster,mic,thermal"
+    },
+    {
+      "parts": [
+        "mic",
+        "c_laser",
+        "plasma"
+      ],
+      "archetype": "scientist",
+      "key": "c_laser,mic,plasma"
+    },
+    {
+      "parts": [
+        "mic",
+        "plasma",
+        "sub"
+      ],
+      "archetype": "stealth",
+      "key": "mic,plasma,sub"
+    },
+    {
+      "parts": [
+        "thermal",
+        "nano",
+        "c_laser"
+      ],
+      "archetype": "scientist",
+      "key": "c_laser,nano,thermal"
+    },
+    {
+      "parts": [
+        "thermal",
+        "reactor",
+        "booster"
+      ],
+      "archetype": "stealth",
+      "key": "booster,reactor,thermal"
+    },
+    {
+      "parts": [
+        "thermal",
+        "jet",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "jet,thermal,warp"
+    },
+    {
+      "parts": [
+        "radar",
+        "reactor",
+        "bio"
+      ],
+      "archetype": "scientist",
+      "key": "bio,radar,reactor"
+    },
+    {
+      "parts": [
+        "radar",
+        "f1",
+        "warp"
+      ],
+      "archetype": "speedster",
+      "key": "f1,radar,warp"
+    },
+    {
+      "parts": [
+        "nano",
+        "bio",
+        "booster"
+      ],
+      "archetype": "scientist",
+      "key": "bio,booster,nano"
+    },
+    {
+      "parts": [
+        "c_laser",
+        "cryo",
+        "f1"
+      ],
+      "archetype": "scientist",
+      "key": "c_laser,cryo,f1"
+    },
+    {
+      "parts": [
+        "c_laser",
+        "sub",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "c_laser,drill,sub"
+    },
+    {
+      "parts": [
+        "cryo",
+        "booster",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "booster,cryo,drill"
+    },
+    {
+      "parts": [
+        "reactor",
+        "sub",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "drill,reactor,sub"
+    },
+    {
+      "parts": [
+        "plasma",
+        "booster",
+        "drill"
+      ],
+      "archetype": "speedster",
+      "key": "booster,drill,plasma"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "claude",
+        "grok",
+        "perplexity"
+      ],
+      "archetype": "ai",
+      "key": "claude,gpt4,grok,perplexity"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "claude",
+        "grok",
+        "f1"
+      ],
+      "archetype": "ai",
+      "key": "claude,f1,gpt4,grok"
+    },
+    {
+      "parts": [
+        "gpt4",
+        "claude",
+        "perplexity",
+        "plasma"
+      ],
+      "archetype": "ai",
+      "key": "claude,gpt4,perplexity,plasma"
+    }
+  ]
+}

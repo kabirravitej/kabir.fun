@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Blaster - kabir.fun</title>
+<link rel="icon" type="image/png" href="kabir.fun%20logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent:#00e5ff;--accent2:#ff6b35;--accent3:#7c3aed;
+    --gem:#a855f7;--green:#22c55e;--red:#ef4444;--yellow:#fbbf24;
+  }
+  body {
+    --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;--border:#2a2a3e;
+    --text:#f0f0ff;--muted:#6b6b8a;
+    --grid-line:rgba(0,229,255,0.03);
+    --header-bg:rgba(10,10,15,0.92);
+  }
+  body.light {
+    --bg:#f0f4ff;--surface:#e4eaf8;--card:#ffffff;--border:#c8d2e8;
+    --text:#0f1120;--muted:#6b7a99;
+    --grid-line:rgba(99,102,241,0.06);
+    --header-bg:rgba(240,244,255,0.92);
+    --accent:#0099cc;--accent2:#e85520;--accent3:#6025c0;
+    --gem:#8b2fe8;--green:#16a34a;--red:#dc2626;--yellow:#d97706;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Comfortaa',sans-serif;font-weight:600;min-height:100vh;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+  .theme-toggle{width:44px;height:24px;border-radius:12px;border:none;cursor:pointer;background:var(--border);position:relative;transition:background 0.3s;flex-shrink:0;outline:none;}
+  .theme-toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+  body.light .theme-toggle{background:rgba(0,153,204,0.25);}
+  body.light .theme-toggle::after{transform:translateX(20px);background:var(--accent);}
+  .theme-toggle-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;}
+
+  .header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;transition:background 0.35s;}
+  .logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;transition:none;text-decoration:none;}
+  .logo span{-webkit-text-fill-color:var(--accent2);}
+
+  .main{padding-top:56px;display:flex;flex-direction:column;align-items:center;min-height:100vh;position:relative;z-index:1;}
+
+  .game-container{max-width:900px;width:100%;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+  .game-header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:800px;padding:0 10px;}
+  .score-display{font-size:24px;font-weight:700;color:var(--accent);font-family:'Space Mono',monospace;}
+  .lives-display{display:flex;gap:8px;align-items:center;}
+  .lives-display span{font-size:18px;opacity:0.3;transition:opacity 0.3s;}
+  .lives-display span.active{opacity:1;}
+
+  .game-canvas{background:var(--surface);border:2px solid var(--border);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.3);cursor:none;}
+
+  .game-controls{display:flex;flex-direction:column;gap:12px;width:100%;max-width:800px;padding:0 10px;}
+  .control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:10px 20px;border-radius:8px;font-family:'Comfortaa',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s;outline:none;touch-action:manipulation;}
+  .btn:hover{background:var(--surface);border-color:var(--accent);transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#0a0a0f;}
+  .btn.primary:hover{background:var(--accent2);border-color:var(--accent2);}
+
+  .mobile-controls{display:flex;justify-content:center;gap:20px;width:100%;max-width:800px;padding:20px 10px;touch-action:manipulation;}
+  .mobile-btn{width:80px;height:80px;border-radius:50%;background:var(--card);border:3px solid var(--border);color:var(--text);font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;outline:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+  .mobile-btn:active{background:var(--surface);border-color:#22c55e;transform:scale(0.95);}
+  .mobile-btn.left::before{content:'←';}
+  .mobile-btn.right::before{content:'→';}
+
+  .game-overlay{position:fixed;inset:0;background:rgba(10,10,15,0.95);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;pointer-events:auto;}
+  body.light .game-overlay{background:rgba(240,244,255,0.95);}
+  .game-overlay.show{display:flex !important;}
+  .overlay-content{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:40px;text-align:center;max-width:400px;box-shadow:0 12px 48px rgba(0,229,255,0.2);}
+  .overlay-content h2{font-size:32px;margin-bottom:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .overlay-content p{color:var(--muted);font-size:16px;margin-bottom:24px;}
+
+  .instructions{max-width:800px;width:100%;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-top:20px;}
+  .instructions h3{font-size:18px;margin-bottom:12px;color:var(--accent);}
+  .instructions ul{list-style:none;padding:0;}
+  .instructions li{color:var(--muted);font-size:14px;margin-bottom:8px;padding-left:20px;position:relative;}
+  .instructions li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+
+  @media (max-width:768px){
+    .game-canvas{width:100%;height:auto;cursor:default;}
+    .game-header{flex-direction:column;gap:12px;}
+    .instructions{display:none;}
+  }
+</style>
+</head>
+<body style="background:var(--bg);color:var(--text);margin:0;padding:0;">
+<div class="header">
+  <a href="index.html" class="logo" style="text-decoration:none;">kabir<span>.fun</span></a>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="theme-toggle-wrap">
+      <span id="themeIcon">🌙</span>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode"></button>
+      <span id="themeLabel">Dark</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="game-container">
+    <div class="game-header">
+      <div class="score-display">Score: <span id="score">0</span></div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div style="font-size:16px;font-weight:600;color:var(--accent);font-family:'Space Mono',monospace;">
+          Level <span id="level">1</span> - Section <span id="section">1</span>
+        </div>
+        <div class="lives-display">
+          <span id="life1" class="active">💙</span>
+          <span id="life2" class="active">💙</span>
+          <span id="life3" class="active">💙</span>
+        </div>
+      </div>
+    </div>
+    <div class="game-controls">
+      <div class="control-row">
+        <button class="btn" onclick="startGame()">Start Game</button>
+        <button class="btn" onclick="pauseGame()">Pause</button>
+        <button class="btn" onclick="resetGame()">Reset</button>
+      </div>
+    </div>
+    <canvas id="gameCanvas" class="game-canvas" width="800" height="600"></canvas>
+    <div class="mobile-controls">
+      <button class="mobile-btn left" id="leftBtn" aria-label="Move Left"></button>
+      <button class="mobile-btn right" id="rightBtn" aria-label="Move Right"></button>
+    </div>
+    <div class="instructions">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Move your mouse or use arrow keys to control the paddle</li>
+        <li>On mobile, use the left/right buttons below the game</li>
+        <li>Bounce the bubble to break all the bricks</li>
+        <li>Don't let the bubble fall below the paddle!</li>
+        <li>Break all bricks to win</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="game-overlay" id="gameOverlay">
+  <div class="overlay-content">
+    <h2 id="overlayTitle">Game Over</h2>
+    <p id="overlayMessage">You scored <span id="finalScore">0</span> points!</p>
+    <button class="btn primary" onclick="resetGame()">Play Again</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let gameState = {
+  running: false,
+  paused: false,
+  score: 0,
+  lives: 3,
+  level: 1,
+  section: 1,
+  justLostLife: false
+};
+
+const paddle = {
+  x: canvas.width / 2 - 60,
+  y: canvas.height - 30,
+  width: 120,
+  height: 15,
+  speed: 8
+};
+
+const bubble = {
+  x: canvas.width / 2,
+  y: canvas.height - 60,
+  radius: 12,
+  dx: 4,
+  dy: -4,
+  speed: 4
+};
+
+const brickRows = 5;
+const brickCols = 10;
+const brickWidth = 70;
+const brickHeight = 25;
+const brickPadding = 5;
+const brickOffsetTop = 80;
+const brickOffsetLeft = (canvas.width - (brickCols * (brickWidth + brickPadding) - brickPadding)) / 2;
+
+let bricks = [];
+
+function getSectionsPerLevel(level) {
+  // Level 1: 1 section, Level 2: 2 sections, Level 3: 3 sections, etc.
+  return level;
+}
+
+function initBricks() {
+  bricks = [];
+  const colors = [
+    'hsl(0, 70%, 60%)',
+    'hsl(30, 70%, 60%)',
+    'hsl(60, 70%, 60%)',
+    'hsl(120, 70%, 60%)',
+    'hsl(200, 70%, 60%)'
+  ];
+  
+  // Add some variation based on level/section for visual interest
+  const hueShift = (gameState.level * 20 + gameState.section * 5) % 360;
+  
+  for (let r = 0; r < brickRows; r++) {
+    bricks[r] = [];
+    for (let c = 0; c < brickCols; c++) {
+      const baseColor = colors[r % colors.length];
+      // Shift hue slightly for each section
+      bricks[r][c] = {
+        x: brickOffsetLeft + c * (brickWidth + brickPadding),
+        y: brickOffsetTop + r * (brickHeight + brickPadding),
+        width: brickWidth,
+        height: brickHeight,
+        visible: true,
+        color: baseColor
+      };
+    }
+  }
+}
+
+function drawBubble() {
+  ctx.save();
+  const gradient = ctx.createRadialGradient(bubble.x - 4, bubble.y - 4, 0, bubble.x, bubble.y, bubble.radius);
+  gradient.addColorStop(0, 'rgba(0, 229, 255, 0.9)');
+  gradient.addColorStop(0.5, 'rgba(0, 229, 255, 0.6)');
+  gradient.addColorStop(1, 'rgba(0, 229, 255, 0.3)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(bubble.x, bubble.y, bubble.radius, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.8)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPaddle() {
+  ctx.fillStyle = '#22c55e'; // Nice green
+  ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+  ctx.strokeStyle = '#16a34a'; // Dark green border
+  ctx.lineWidth = 2;
+  ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
+}
+
+function drawBricks() {
+  if (!bricks || bricks.length === 0) return;
+  for (let r = 0; r < brickRows; r++) {
+    if (!bricks[r]) continue;
+    for (let c = 0; c < brickCols; c++) {
+      if (bricks[r][c] && bricks[r][c].visible) {
+        ctx.fillStyle = bricks[r][c].color;
+        ctx.fillRect(bricks[r][c].x, bricks[r][c].y, bricks[r][c].width, bricks[r][c].height);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bricks[r][c].x, bricks[r][c].y, bricks[r][c].width, bricks[r][c].height);
+      }
+    }
+  }
+}
+
+function collisionDetection() {
+  if (!bricks || bricks.length === 0) return;
+  for (let r = 0; r < brickRows; r++) {
+    if (!bricks[r]) continue;
+    for (let c = 0; c < brickCols; c++) {
+      const brick = bricks[r][c];
+      if (!brick || !brick.visible) continue;
+      
+      // Circle-rectangle collision detection
+      const closestX = Math.max(brick.x, Math.min(bubble.x, brick.x + brick.width));
+      const closestY = Math.max(brick.y, Math.min(bubble.y, brick.y + brick.height));
+      const dx = bubble.x - closestX;
+      const dy = bubble.y - closestY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      
+      if (distance < bubble.radius) {
+        brick.visible = false;
+        gameState.score += 10;
+        updateScore();
+        
+        // Determine which side was hit for better bounce direction
+        const bubblePrevX = bubble.x - bubble.dx;
+        const bubblePrevY = bubble.y - bubble.dy;
+        
+        // Check if bubble was moving horizontally or vertically
+        if (Math.abs(bubblePrevX - bubble.x) > Math.abs(bubblePrevY - bubble.y)) {
+          // Horizontal collision
+          bubble.dx = -bubble.dx;
+        } else {
+          // Vertical collision
+          bubble.dy = -bubble.dy;
+        }
+        
+        // Ensure bubble moves away from brick
+        if (bubble.x < brick.x + brick.width / 2) {
+          bubble.dx = -Math.abs(bubble.dx);
+        } else {
+          bubble.dx = Math.abs(bubble.dx);
+        }
+      }
+    }
+  }
+}
+
+function update() {
+  if (!gameState.running || gameState.paused) return;
+
+  bubble.x += bubble.dx;
+  bubble.y += bubble.dy;
+
+  if (bubble.x + bubble.radius > canvas.width || bubble.x - bubble.radius < 0) {
+    bubble.dx = -bubble.dx;
+  }
+  if (bubble.y - bubble.radius < 0) {
+    bubble.dy = -bubble.dy;
+  }
+
+  // Paddle collision - check if bubble circle intersects with paddle rectangle
+  if (bubble.y + bubble.radius > paddle.y && bubble.y - bubble.radius < paddle.y + paddle.height) {
+    const closestX = Math.max(paddle.x, Math.min(bubble.x, paddle.x + paddle.width));
+    const closestY = Math.max(paddle.y, Math.min(bubble.y, paddle.y + paddle.height));
+    const dx = bubble.x - closestX;
+    const dy = bubble.y - closestY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    
+    if (distance < bubble.radius && bubble.dy > 0) {
+      const hitPos = (bubble.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+      bubble.dx = hitPos * bubble.speed;
+      bubble.dy = -Math.abs(bubble.dy);
+      // Ensure bubble is above paddle
+      bubble.y = paddle.y - bubble.radius;
+    }
+  }
+
+  if (bubble.y + bubble.radius > canvas.height && !gameState.justLostLife) {
+    gameState.justLostLife = true;
+    gameState.lives--;
+    updateLives();
+    if (gameState.lives <= 0) {
+      // Stop immediately and show game over
+      gameState.running = false;
+      setTimeout(() => {
+        endGame(false);
+      }, 100);
+      return; // Exit update function immediately
+    } else {
+      resetBubble();
+      // Reset the flag after a short delay to allow bubble to reset
+      setTimeout(() => {
+        gameState.justLostLife = false;
+      }, 500);
+    }
+  }
+  
+  // Reset flag if bubble is back in play area
+  if (bubble.y + bubble.radius < canvas.height - 50) {
+    gameState.justLostLife = false;
+  }
+
+  collisionDetection();
+
+  let allBricksBroken = true;
+  for (let r = 0; r < brickRows; r++) {
+    for (let c = 0; c < brickCols; c++) {
+      if (bricks[r][c].visible) {
+        allBricksBroken = false;
+        break;
+      }
+    }
+    if (!allBricksBroken) break;
+  }
+
+  if (allBricksBroken) {
+    // Section completed - move to next section or level
+    const sectionsPerLevel = getSectionsPerLevel(gameState.level);
+    
+    if (gameState.section < sectionsPerLevel) {
+      // Move to next section in current level
+      gameState.section++;
+      gameState.score += 100; // Bonus for completing section
+      updateScore();
+      updateLevelDisplay();
+      initBricks();
+      resetBubble();
+    } else {
+      // All sections in level completed - move to next level
+      gameState.level++;
+      gameState.section = 1;
+      gameState.score += 500; // Bigger bonus for completing level
+      updateScore();
+      updateLevelDisplay();
+      initBricks();
+      resetBubble();
+      // Slightly increase bubble speed for difficulty
+      bubble.speed = Math.min(bubble.speed + 0.5, 8);
+    }
+  }
+}
+
+function resetBubble() {
+  bubble.x = canvas.width / 2;
+  bubble.y = canvas.height - 60;
+  bubble.dx = 4 * (Math.random() > 0.5 ? 1 : -1);
+  bubble.dy = -4;
+  gameState.justLostLife = false;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBricks();
+  drawPaddle();
+  drawBubble();
+}
+
+function gameLoop() {
+  if (!gameState.running || gameState.paused) return;
+  try {
+    update();
+    draw();
+    if (gameState.running && !gameState.paused) {
+      requestAnimationFrame(gameLoop);
+    }
+  } catch (error) {
+    console.error('Game loop error:', error);
+    gameState.running = false;
+  }
+}
+
+function startGame() {
+  console.log('startGame called, running:', gameState.running);
+  if (!gameState.running) {
+    gameState.running = true;
+    gameState.paused = false;
+    updateLevelDisplay();
+    const overlay = document.getElementById('gameOverlay');
+    if (overlay) {
+      overlay.classList.remove('show');
+      overlay.style.display = 'none';
+    }
+    // Make sure bubble is initialized
+    if (!bubble.x || !bubble.y) {
+      bubble.x = canvas.width / 2;
+      bubble.y = canvas.height - 60;
+    }
+    // Make sure bricks are initialized
+    if (!bricks || bricks.length === 0) {
+      initBricks();
+    }
+    gameLoop();
+  }
+}
+
+function pauseGame() {
+  if (gameState.running) {
+    gameState.paused = !gameState.paused;
+    if (!gameState.paused) {
+      gameLoop();
+    }
+  }
+}
+
+function updateLevelDisplay() {
+  const levelEl = document.getElementById('level');
+  const sectionEl = document.getElementById('section');
+  if (levelEl) levelEl.textContent = gameState.level;
+  if (sectionEl) sectionEl.textContent = gameState.section;
+}
+
+function resetGame() {
+  gameState.running = false;
+  gameState.paused = false;
+  gameState.score = 0;
+  gameState.lives = 3;
+  gameState.level = 1;
+  gameState.section = 1;
+  gameState.justLostLife = false;
+  bubble.speed = 4; // Reset bubble speed
+  mobileLeftPressed = false;
+  mobileRightPressed = false;
+  updateScore();
+  updateLives();
+  updateLevelDisplay();
+  initBricks();
+  resetBubble();
+  paddle.x = canvas.width / 2 - 60;
+  const overlay = document.getElementById('gameOverlay');
+  if (overlay) {
+    overlay.classList.remove('show');
+    overlay.style.display = 'none';
+  }
+  draw(); // Redraw the game state
+}
+
+function endGame(won) {
+  // Stop the game immediately
+  gameState.running = false;
+  gameState.paused = false;
+  gameState.justLostLife = false;
+  
+  // Draw final state
+  draw();
+  
+  // Update overlay content with null checks
+  const finalScoreEl = document.getElementById('finalScore');
+  const overlayTitleEl = document.getElementById('overlayTitle');
+  const overlayMessageEl = document.getElementById('overlayMessage');
+  const overlay = document.getElementById('gameOverlay');
+  
+  if (finalScoreEl) {
+    finalScoreEl.textContent = gameState.score;
+  }
+  
+  // Game is infinite, so "won" case shouldn't happen, but keep it for safety
+  if (overlayTitleEl) {
+    overlayTitleEl.textContent = 'Game Over';
+  }
+  if (overlayMessageEl) {
+    overlayMessageEl.textContent = `You scored ${gameState.score} points! Reached Level ${gameState.level}, Section ${gameState.section}.`;
+  }
+  
+  // Force show overlay with a small delay to ensure DOM update
+  if (overlay) {
+    setTimeout(() => {
+      overlay.classList.add('show');
+      overlay.style.display = 'flex';
+      overlay.style.pointerEvents = 'auto';
+    }, 10);
+  }
+}
+
+function updateScore() {
+  const scoreEl = document.getElementById('score');
+  if (scoreEl) {
+    scoreEl.textContent = gameState.score;
+  }
+}
+
+function updateLives() {
+  for (let i = 1; i <= 3; i++) {
+    const life = document.getElementById(`life${i}`);
+    if (life) {
+      if (i <= gameState.lives) {
+        life.classList.add('active');
+      } else {
+        life.classList.remove('active');
+      }
+    }
+  }
+}
+
+function updatePaddlePosition(clientX) {
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  paddle.x = x - paddle.width / 2;
+  if (paddle.x < 0) paddle.x = 0;
+  if (paddle.x + paddle.width > canvas.width) paddle.x = canvas.width - paddle.width;
+}
+
+canvas.addEventListener('mousemove', (e) => {
+  updatePaddlePosition(e.clientX);
+});
+
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length > 0) {
+    updatePaddlePosition(e.touches[0].clientX);
+  }
+});
+
+let keys = {};
+let mobileLeftPressed = false;
+let mobileRightPressed = false;
+
+document.addEventListener('keydown', (e) => {
+  keys[e.key] = true;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+  }
+});
+document.addEventListener('keyup', (e) => {
+  keys[e.key] = false;
+});
+
+// Mobile button controls
+const leftBtn = document.getElementById('leftBtn');
+const rightBtn = document.getElementById('rightBtn');
+
+function addMobileButtonListeners(btn, direction) {
+  const setPressed = (pressed) => {
+    if (direction === 'left') {
+      mobileLeftPressed = pressed;
+    } else {
+      mobileRightPressed = pressed;
+    }
+  };
+  
+  btn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    setPressed(true);
+  });
+  btn.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    setPressed(false);
+  });
+  btn.addEventListener('touchcancel', (e) => {
+    e.preventDefault();
+    setPressed(false);
+  });
+  btn.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    setPressed(true);
+  });
+  btn.addEventListener('mouseup', (e) => {
+    e.preventDefault();
+    setPressed(false);
+  });
+  btn.addEventListener('mouseleave', (e) => {
+    e.preventDefault();
+    setPressed(false);
+  });
+}
+
+if (leftBtn) addMobileButtonListeners(leftBtn, 'left');
+if (rightBtn) addMobileButtonListeners(rightBtn, 'right');
+
+function handleKeys() {
+  if ((keys['ArrowLeft'] || mobileLeftPressed) && paddle.x > 0) {
+    paddle.x -= paddle.speed;
+  }
+  if ((keys['ArrowRight'] || mobileRightPressed) && paddle.x + paddle.width < canvas.width) {
+    paddle.x += paddle.speed;
+  }
+}
+
+setInterval(() => {
+  if (gameState.running && !gameState.paused) {
+    handleKeys();
+  }
+}, 16);
+
+function toggleTheme(){
+  const isLight = document.body.classList.toggle('light');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+  if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';
+  if (themeLabel) themeLabel.textContent = isLight ? 'Light' : 'Dark';
+  localStorage.setItem('kabir_theme', isLight ? 'light' : 'dark');
+}
+function loadTheme(){
+  const saved = localStorage.getItem('kabir_theme');
+  if(saved === 'light'){
+    document.body.classList.add('light');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    if (themeIcon) themeIcon.textContent = '☀️';
+    if (themeLabel) themeLabel.textContent = 'Light';
+  }
+}
+loadTheme();
+
+initBricks();
+updateLevelDisplay();
+draw();
+</script>
+</body>
+</html>

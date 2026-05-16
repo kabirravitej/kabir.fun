@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kabir.fun — Creative Experiments & Projects</title>
+<link rel="icon" type="image/png" href="kabir.fun%20logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent:#00e5ff;--accent2:#ff6b35;--accent3:#7c3aed;
+    --gem:#a855f7;--green:#22c55e;--red:#ef4444;--yellow:#fbbf24;
+  }
+  body {
+    --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;--border:#2a2a3e;
+    --text:#f0f0ff;--muted:#6b6b8a;
+    --grid-line:rgba(0,229,255,0.03);
+    --header-bg:rgba(10,10,15,0.92);
+  }
+  body.light {
+    --bg:#f0f4ff;--surface:#e4eaf8;--card:#ffffff;--border:#c8d2e8;
+    --text:#0f1120;--muted:#6b7a99;
+    --grid-line:rgba(99,102,241,0.06);
+    --header-bg:rgba(240,244,255,0.92);
+    --accent:#0099cc;--accent2:#e85520;--accent3:#6025c0;
+    --gem:#8b2fe8;--green:#16a34a;--red:#dc2626;--yellow:#d97706;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Comfortaa',sans-serif;font-weight:600;min-height:100vh;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+  .theme-toggle{width:44px;height:24px;border-radius:12px;border:none;cursor:pointer;background:var(--border);position:relative;transition:background 0.3s;flex-shrink:0;outline:none;}
+  .theme-toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+  body.light .theme-toggle{background:rgba(0,153,204,0.25);}
+  body.light .theme-toggle::after{transform:translateX(20px);background:var(--accent);}
+  .theme-toggle-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;}
+
+  .header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;transition:background 0.35s;}
+  .logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;transition:none;text-decoration:none;}
+  .logo span{-webkit-text-fill-color:var(--accent2);}
+
+  .main{position:relative;z-index:1;padding-top:56px;min-height:calc(100vh - 56px);}
+
+  .hero{max-width:900px;margin:0 auto;padding:80px 20px 60px;text-align:center;}
+  .hero h1{font-size:clamp(42px,8vw,72px);font-weight:800;margin-bottom:20px;line-height:1.1;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px;}
+  .hero p{font-size:clamp(16px,2.5vw,20px);color:var(--muted);max-width:600px;margin:0 auto 40px;line-height:1.6;}
+
+  .projects{max-width:1200px;margin:0 auto;padding:40px 20px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);cursor:pointer;text-decoration:none;color:inherit;display:block;position:relative;overflow:hidden;}
+  .project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent3));opacity:0;transition:opacity 0.3s;z-index:0;}
+  .project-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,229,255,0.15);}
+  .project-card:hover::before{opacity:0.05;}
+  .project-card > *{position:relative;z-index:1;}
+  .project-emoji{font-size:48px;margin-bottom:16px;display:block;}
+  .project-title{font-size:24px;font-weight:700;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .project-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+  .tag{font-size:11px;padding:4px 10px;border-radius:12px;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);color:var(--accent);font-family:'Space Mono',monospace;font-weight:700;}
+
+  .footer{max-width:1200px;margin:0 auto;padding:40px 20px;text-align:center;border-top:1px solid var(--border);}
+  .footer p{color:var(--muted);font-size:13px;font-family:'Space Mono',monospace;}
+  .footer a{color:var(--accent);text-decoration:none;}
+  .footer a:hover{text-decoration:underline;}
+
+  @media (max-width:768px){
+    .hero{padding:60px 20px 40px;}
+    .projects{grid-template-columns:1fr;padding:30px 20px 60px;}
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="/" class="logo">kabir<span>.fun</span></a>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="theme-toggle-wrap">
+      <span id="themeIcon">🌙</span>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode"></button>
+      <span id="themeLabel">Dark</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <section class="hero">
+    <h1>Welcome to kabir.fun</h1>
+    <p>A collection of creative experiments, interactive projects, and digital playgrounds. Explore, build, and have fun!</p>
+  </section>
+
+  <section class="projects">
+    <a href="buildYourOwnRobot/buildYourOwnRobot.html" class="project-card">
+      <span class="project-emoji">🤖</span>
+      <h2 class="project-title">Build Your Own Robot</h2>
+      <p class="project-desc">Design and customize your robot with AI chips, weapons, and upgrades. Battle enemies, earn gems, and create the ultimate war machine!</p>
+      <div class="project-tags">
+        <span class="tag">Interactive</span>
+        <span class="tag">Game</span>
+        <span class="tag">3D</span>
+      </div>
+    </a>
+
+    <a href="bubbleBlaster.html" class="project-card">
+      <span class="project-emoji">🫧</span>
+      <h2 class="project-title">Bubble Blaster</h2>
+      <p class="project-desc">Break all the bricks with your bubble! A classic block breaker game with smooth controls and colorful gameplay.</p>
+      <div class="project-tags">
+        <span class="tag">Game</span>
+        <span class="tag">Arcade</span>
+        <span class="tag">Interactive</span>
+      </div>
+    </a>
+
+    <a href="shopJumper.html" class="project-card">
+      <span class="project-emoji">🛒</span>
+      <h2 class="project-title">Shop Jumper</h2>
+      <p class="project-desc">Jump through the store aisles! Navigate Parking Lot, Food, Tech, and Drinks sections while avoiding obstacles like shopping carts, flying noodles, lasers, and falling bottles.</p>
+      <div class="project-tags">
+        <span class="tag">Game</span>
+        <span class="tag">Runner</span>
+        <span class="tag">Platformer</span>
+      </div>
+    </a>
+
+    <div class="project-card" style="opacity:0.6;cursor:default;">
+      <span class="project-emoji">🚧</span>
+      <h2 class="project-title">More Coming Soon</h2>
+      <p class="project-desc">New projects and experiments are being built. Check back soon for more interactive experiences!</p>
+      <div class="project-tags">
+        <span class="tag">Coming Soon</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="footer">
+  <p>Have as much fun as you want here • Kabir</p>
+  <p style="margin-top:12px;">(BIG Credit to <a href="https://neal.fun" target="_blank" rel="noopener noreferrer">neal.fun</a>)</p>
+</div>
+
+<script>
+function toggleTheme(){
+  const isLight = document.body.classList.toggle('light');
+  document.getElementById('themeIcon').textContent = isLight ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = isLight ? 'Light' : 'Dark';
+  localStorage.setItem('kabir_theme', isLight ? 'light' : 'dark');
+}
+function loadTheme(){
+  const saved = localStorage.getItem('kabir_theme');
+  if(saved === 'light'){
+    document.body.classList.add('light');
+    document.getElementById('themeIcon').textContent = '☀️';
+    document.getElementById('themeLabel').textContent = 'Light';
+  }
+}
+loadTheme();
+</script>
+</body>
+</html>

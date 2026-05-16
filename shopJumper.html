@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Jumper - kabir.fun</title>
+<link rel="icon" type="image/png" href="../kabir.fun%20logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent:#00e5ff;--accent2:#ff6b35;--accent3:#7c3aed;
+    --gem:#a855f7;--green:#22c55e;--red:#ef4444;--yellow:#fbbf24;
+  }
+  body {
+    --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;--border:#2a2a3e;
+    --text:#f0f0ff;--muted:#6b6b8a;
+    --grid-line:rgba(0,229,255,0.03);
+    --header-bg:rgba(10,10,15,0.92);
+  }
+  body.light {
+    --bg:#f0f4ff;--surface:#e4eaf8;--card:#ffffff;--border:#c8d2e8;
+    --text:#0f1120;--muted:#6b7a99;
+    --grid-line:rgba(99,102,241,0.06);
+    --header-bg:rgba(240,244,255,0.92);
+    --accent:#0099cc;--accent2:#e85520;--accent3:#6025c0;
+    --gem:#8b2fe8;--green:#16a34a;--red:#dc2626;--yellow:#d97706;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Comfortaa',sans-serif;font-weight:600;min-height:100vh;overflow-x:hidden;transition:background 0.35s,color 0.35s;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+  .theme-toggle{width:44px;height:24px;border-radius:12px;border:none;cursor:pointer;background:var(--border);position:relative;transition:background 0.3s;flex-shrink:0;outline:none;}
+  .theme-toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
+  body.light .theme-toggle{background:rgba(0,153,204,0.25);}
+  body.light .theme-toggle::after{transform:translateX(20px);background:var(--accent);}
+  .theme-toggle-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;}
+
+  .header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;transition:background 0.35s;}
+  .logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent3));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px;transition:none;text-decoration:none;}
+  .logo span{-webkit-text-fill-color:var(--accent2);}
+
+  .main{padding-top:56px;display:flex;flex-direction:column;align-items:center;min-height:100vh;position:relative;z-index:1;}
+
+  .game-container{max-width:1000px;width:100%;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+  .game-header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:900px;padding:0 10px;}
+  .score-display{font-size:24px;font-weight:700;color:var(--accent);font-family:'Space Mono',monospace;}
+  .level-display{font-size:18px;font-weight:600;color:var(--muted);}
+  
+  .progress-container{width:100%;max-width:900px;padding:0 10px;margin-top:10px;}
+  .progress-bar-wrapper{background:var(--surface);border:2px solid var(--border);border-radius:12px;height:24px;overflow:hidden;position:relative;}
+  .progress-bar-fill{background:linear-gradient(90deg,var(--accent),var(--accent2));height:100%;transition:width 0.3s ease;border-radius:10px;position:relative;overflow:hidden;}
+  .progress-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite;}
+  @keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+  .progress-labels{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;}
+  .progress-label{opacity:0.6;transition:opacity 0.3s;}
+  .progress-label.active{opacity:1;color:var(--accent);font-weight:700;}
+
+  .game-canvas{background:var(--surface);border:2px solid var(--border);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.3);touch-action:none;}
+
+  .game-controls{display:flex;flex-direction:column;gap:12px;width:100%;max-width:900px;padding:0 10px;}
+  .control-row{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .btn{background:var(--card);border:2px solid var(--border);color:var(--text);padding:10px 20px;border-radius:8px;font-family:'Comfortaa',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s;outline:none;touch-action:manipulation;}
+  .btn:hover{background:var(--surface);border-color:var(--accent);transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#0a0a0f;}
+  .btn.primary:hover{background:var(--accent2);border-color:var(--accent2);}
+
+  .jump-btn{display:flex;justify-content:center;gap:20px;width:100%;max-width:900px;padding:20px 10px;touch-action:manipulation;}
+  .jump-btn button{width:100px;height:100px;border-radius:50%;background:var(--card);border:3px solid var(--border);color:var(--text);font-size:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;outline:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;font-weight:700;}
+  .jump-btn button:active{background:var(--surface);border-color:var(--accent);transform:scale(0.95);}
+
+  .game-overlay{position:fixed;inset:0;background:rgba(10,10,15,0.95);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;pointer-events:auto;}
+  body.light .game-overlay{background:rgba(240,244,255,0.95);}
+  .game-overlay.show{display:flex !important;}
+  .overlay-content{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:40px;text-align:center;max-width:400px;box-shadow:0 12px 48px rgba(0,229,255,0.2);}
+  .overlay-content h2{font-size:32px;margin-bottom:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .overlay-content p{color:var(--muted);font-size:16px;margin-bottom:24px;}
+
+  .instructions{max-width:900px;width:100%;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-top:20px;}
+  .instructions h3{font-size:18px;margin-bottom:12px;color:var(--accent);}
+  .instructions ul{list-style:none;padding:0;}
+  .instructions li{color:var(--muted);font-size:14px;margin-bottom:8px;padding-left:20px;position:relative;}
+  .instructions li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+
+  @media (max-width:768px){
+    .game-canvas{width:100%;height:auto;}
+    .game-header{flex-direction:column;gap:12px;}
+  }
+</style>
+</head>
+<body style="background:var(--bg);color:var(--text);margin:0;padding:0;">
+<div class="header">
+  <a href="../index.html" class="logo" style="text-decoration:none;">kabir<span>.fun</span></a>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="theme-toggle-wrap">
+      <span id="themeIcon">🌙</span>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode"></button>
+      <span id="themeLabel">Dark</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="game-container">
+    <div class="game-header">
+      <div class="score-display">Score: <span id="score">0</span></div>
+      <div class="level-display">Level: <span id="levelName">Parking Lot</span></div>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%;"></div>
+      </div>
+      <div class="progress-labels">
+        <span class="progress-label" id="label0">Parking Lot</span>
+        <span class="progress-label" id="label1">Food</span>
+        <span class="progress-label" id="label2">Tech</span>
+        <span class="progress-label" id="label3">Drinks</span>
+      </div>
+    </div>
+    <div class="game-controls">
+      <div class="control-row">
+        <button class="btn" onclick="startGame()">Start Game</button>
+        <button class="btn" onclick="pauseGame()">Pause</button>
+        <button class="btn" onclick="resetGame()">Reset</button>
+      </div>
+    </div>
+    <div class="jump-btn">
+      <button id="jumpBtn" aria-label="Jump">⬆️</button>
+    </div>
+    <canvas id="gameCanvas" class="game-canvas" width="900" height="500"></canvas>
+    <div class="instructions">
+      <h3>How to Play</h3>
+      <ul>
+        <li>Press SPACE or click the jump button to jump over obstacles</li>
+        <li>Navigate through different store aisles: Parking Lot → Food → Tech → Drinks</li>
+        <li>Avoid shopping carts, flying noodles, lasers, and falling bottles</li>
+        <li>Use hover platforms in the Tech level</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="game-overlay" id="gameOverlay">
+  <div class="overlay-content">
+    <h2 id="overlayTitle">Game Over</h2>
+    <p id="overlayMessage">You scored <span id="finalScore">0</span> points!</p>
+    <button class="btn primary" onclick="startGame()">Resume from Checkpoint</button>
+    <button class="btn" onclick="resetGame()" style="margin-top:10px;">Start Over</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let gameState = {
+  running: false,
+  paused: false,
+  score: 0,
+  currentLevel: 0,
+  gameSpeed: 5, // Increased speed for faster carts
+  scrollX: 0
+};
+
+const levels = [
+  { name: 'Parking Lot', bg: '#2a3a4a', obstacles: ['cart'], difficulty: 1 },
+  { name: 'Food', bg: '#4a3a2a', obstacles: ['cart', 'noodle'], difficulty: 2 },
+  { name: 'Tech', bg: '#1a1a3a', obstacles: ['cart', 'laser', 'platform'], difficulty: 3 },
+  { name: 'Drinks', bg: '#2a4a4a', obstacles: ['cart', 'bottle'], difficulty: 4 }
+];
+
+const groundY = 400;
+
+const player = {
+  x: 100,
+  y: groundY, // y is the bottom (feet position) - spawn on ground
+  width: 20,
+  height: 40,
+  vy: 0,
+  onGround: true,
+  jumpPower: -15,
+  gravity: 0.8
+};
+
+let obstacles = [];
+let platforms = [];
+let lasers = [];
+let lastObstacleTime = 0;
+let lastNoodleTime = 0;
+let lastBottleTime = 0;
+let lastLaserTime = 0;
+let lastScoreUpdate = 0;
+let obstaclesPassed = 0;
+let checkpointReached = false;
+
+// Image assets
+let stickManImg = null;
+let flagImg = null;
+
+function createStickManImage() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 40;
+  canvas.height = 50;
+  const ctx = canvas.getContext('2d');
+  
+  ctx.strokeStyle = '#f0f0ff';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  
+  const centerX = 20;
+  const bottomY = 45;
+  
+  // Head
+  ctx.beginPath();
+  ctx.arc(centerX, bottomY - 35, 8, 0, Math.PI * 2);
+  ctx.stroke();
+  
+  // Body
+  ctx.beginPath();
+  ctx.moveTo(centerX, bottomY - 27);
+  ctx.lineTo(centerX, bottomY - 10);
+  ctx.stroke();
+  
+  // Arms
+  ctx.beginPath();
+  ctx.moveTo(centerX, bottomY - 25);
+  ctx.lineTo(centerX - 8, bottomY - 15);
+  ctx.moveTo(centerX, bottomY - 25);
+  ctx.lineTo(centerX + 8, bottomY - 15);
+  ctx.stroke();
+  
+  // Legs
+  ctx.beginPath();
+  ctx.moveTo(centerX, bottomY - 10);
+  ctx.lineTo(centerX - 6, bottomY);
+  ctx.moveTo(centerX, bottomY - 10);
+  ctx.lineTo(centerX + 6, bottomY);
+  ctx.stroke();
+  
+  stickManImg = new Image();
+  stickManImg.src = canvas.toDataURL();
+}
+
+function createFlagImage() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 40;
+  canvas.height = 70;
+  const ctx = canvas.getContext('2d');
+  
+  const poleX = 5;
+  const bottomY = 65;
+  
+  // Flag pole
+  ctx.strokeStyle = '#888';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(poleX, bottomY);
+  ctx.lineTo(poleX, bottomY - 60);
+  ctx.stroke();
+  
+  // Flag
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath();
+  ctx.moveTo(poleX, bottomY - 60);
+  ctx.lineTo(poleX + 30, bottomY - 45);
+  ctx.lineTo(poleX, bottomY - 30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#16a34a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  
+  // Checkmark on flag
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(poleX + 8, bottomY - 50);
+  ctx.lineTo(poleX + 12, bottomY - 42);
+  ctx.lineTo(poleX + 20, bottomY - 35);
+  ctx.stroke();
+  
+  flagImg = new Image();
+  flagImg.src = canvas.toDataURL();
+}
+
+function drawStickMan(x, y) {
+  if (stickManImg && stickManImg.complete) {
+    ctx.drawImage(stickManImg, x - 20, y - 50);
+  } else {
+    // Fallback to canvas drawing
+    ctx.strokeStyle = '#f0f0ff';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    
+    // Head
+    ctx.beginPath();
+    ctx.arc(x, y - 35, 8, 0, Math.PI * 2);
+    ctx.stroke();
+    
+    // Body
+    ctx.beginPath();
+    ctx.moveTo(x, y - 27);
+    ctx.lineTo(x, y - 10);
+    ctx.stroke();
+    
+    // Arms
+    ctx.beginPath();
+    ctx.moveTo(x, y - 25);
+    ctx.lineTo(x - 8, y - 15);
+    ctx.moveTo(x, y - 25);
+    ctx.lineTo(x + 8, y - 15);
+    ctx.stroke();
+    
+    // Legs
+    ctx.beginPath();
+    ctx.moveTo(x, y - 10);
+    ctx.lineTo(x - 6, y);
+    ctx.moveTo(x, y - 10);
+    ctx.lineTo(x + 6, y);
+    ctx.stroke();
+  }
+}
+
+function drawShoppingCart(x, y) {
+  ctx.fillStyle = '#888';
+  ctx.fillRect(x, y, 30, 20);
+  ctx.strokeStyle = '#666';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, 30, 20);
+  
+  // Wheels
+  ctx.fillStyle = '#333';
+  ctx.beginPath();
+  ctx.arc(x + 8, y + 20, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x + 22, y + 20, 5, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // Handle
+  ctx.strokeStyle = '#666';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + 30, y);
+  ctx.lineTo(x + 35, y - 5);
+  ctx.stroke();
+}
+
+function drawWaterBottle(x, y) {
+  ctx.fillStyle = '#00e5ff';
+  ctx.fillRect(x, y, 15, 25);
+  ctx.strokeStyle = '#0099cc';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, 15, 25);
+  
+  // Cap
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(x + 2, y, 11, 5);
+}
+
+function drawNoodle(x, y) {
+  ctx.strokeStyle = '#ffaa00';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.quadraticCurveTo(x + 10, y - 10, x + 20, y);
+  ctx.quadraticCurveTo(x + 30, y + 10, x + 40, y);
+  ctx.stroke();
+}
+
+function drawCheckpoint(x, y) {
+  // Flag pole
+  ctx.strokeStyle = '#888';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y - 60);
+  ctx.stroke();
+  
+  // Flag
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath();
+  ctx.moveTo(x, y - 60);
+  ctx.lineTo(x + 30, y - 45);
+  ctx.lineTo(x, y - 30);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#16a34a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  
+  // Checkmark on flag
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x + 8, y - 50);
+  ctx.lineTo(x + 12, y - 42);
+  ctx.lineTo(x + 20, y - 35);
+  ctx.stroke();
+}
+
+function drawLaser(x, y, width) {
+  ctx.fillStyle = '#ff0000';
+  ctx.fillRect(x, y, width, 5);
+  ctx.fillStyle = '#ff6666';
+  ctx.fillRect(x, y + 5, width, 2);
+}
+
+function drawPlatform(x, y, width) {
+  ctx.fillStyle = '#00e5ff';
+  ctx.fillRect(x, y, width, 10);
+  ctx.strokeStyle = '#0099cc';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, width, 10);
+  
+  // Glow effect
+  ctx.shadowBlur = 10;
+  ctx.shadowColor = '#00e5ff';
+  ctx.fillRect(x, y, width, 10);
+  ctx.shadowBlur = 0;
+}
+
+function drawBackground() {
+  const level = levels[gameState.currentLevel];
+  ctx.fillStyle = level.bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw store elements based on level
+  ctx.fillStyle = 'rgba(255,255,255,0.1)';
+  
+  if (gameState.currentLevel === 0) {
+    // Parking lot - parking lines
+    for (let i = 0; i < canvas.width; i += 100) {
+      ctx.fillRect(i + gameState.scrollX % 100, groundY + 10, 2, 20);
+    }
+  } else if (gameState.currentLevel === 1) {
+    // Food - shelves with products
+    for (let i = 0; i < canvas.width; i += 150) {
+      ctx.fillRect(i + gameState.scrollX % 150, 50, 100, 200);
+      // Noodle packages
+      ctx.fillStyle = '#ffaa00';
+      ctx.fillRect(i + gameState.scrollX % 150 + 10, 100, 20, 30);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    }
+  } else if (gameState.currentLevel === 2) {
+    // Tech - tech shelves
+    for (let i = 0; i < canvas.width; i += 150) {
+      ctx.fillRect(i + gameState.scrollX % 150, 50, 100, 200);
+      // Tech products
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillRect(i + gameState.scrollX % 150 + 20, 120, 30, 20);
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    }
+  } else if (gameState.currentLevel === 3) {
+    // Drinks - drink shelves
+    for (let i = 0; i < canvas.width; i += 150) {
+      ctx.fillRect(i + gameState.scrollX % 150, 50, 100, 200);
+      // Bottles
+      ctx.fillStyle = '#00e5ff';
+      for (let j = 0; j < 3; j++) {
+        ctx.fillRect(i + gameState.scrollX % 150 + 15 + j * 25, 100, 15, 25);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    }
+  }
+  
+  // Ground
+  ctx.fillStyle = '#555';
+  ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+  ctx.strokeStyle = '#777';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, groundY);
+  ctx.lineTo(canvas.width, groundY);
+  ctx.stroke();
+}
+
+function update() {
+  if (!gameState.running || gameState.paused) return;
+  
+  gameState.scrollX += gameState.gameSpeed;
+  
+  // Update player (y is bottom/feet position)
+  player.vy += player.gravity;
+  player.y += player.vy;
+  
+  if (player.y >= groundY) {
+    player.y = groundY;
+    player.vy = 0;
+    player.onGround = true;
+  } else {
+    player.onGround = false;
+  }
+  
+  // Check platform collisions (y is bottom/feet position)
+  for (let platform of platforms) {
+    const playerTop = player.y - player.height;
+    if (player.x < platform.x + platform.width &&
+        player.x + player.width > platform.x &&
+        playerTop < platform.y + platform.height &&
+        player.y > platform.y &&
+        player.vy >= 0) {
+      player.y = platform.y;
+      player.vy = 0;
+      player.onGround = true;
+    }
+  }
+  
+  // Update obstacles
+  obstacles = obstacles.filter(obs => {
+    obs.x -= gameState.gameSpeed;
+    return obs.x > -50;
+  });
+  
+  // Update platforms
+  platforms = platforms.filter(plat => {
+    plat.x -= gameState.gameSpeed;
+    return plat.x > -200;
+  });
+  
+  // Update lasers
+  lasers = lasers.filter(laser => {
+    laser.x -= gameState.gameSpeed;
+    return laser.x > -100;
+  });
+  
+  // Spawn obstacles
+  const level = levels[gameState.currentLevel];
+  const now = Date.now();
+  
+  if (now - lastObstacleTime > 2000 / level.difficulty) {
+    obstacles.push({ type: 'cart', x: canvas.width, y: groundY - 20, passed: false });
+    lastObstacleTime = now;
+  }
+  
+  if (level.obstacles.includes('noodle') && now - lastNoodleTime > 3000 / level.difficulty) {
+    obstacles.push({ type: 'noodle', x: canvas.width, y: groundY - 50, passed: false });
+    lastNoodleTime = now;
+  }
+  
+  if (level.obstacles.includes('bottle') && now - lastBottleTime > 4000 / level.difficulty) {
+    // Spawn bottles less frequently and with more spacing
+    obstacles.push({ type: 'bottle', x: Math.random() * canvas.width, y: 0, vy: 2.5, passed: false });
+    lastBottleTime = now;
+  }
+  
+  if (level.obstacles.includes('laser') && now - lastLaserTime > 4000 / level.difficulty) {
+    lasers.push({ x: canvas.width, y: groundY - 50, width: 50 }); // Shorter lasers
+    lastLaserTime = now;
+  }
+  
+  if (level.obstacles.includes('platform') && Math.random() < 0.01) {
+    platforms.push({ x: canvas.width, y: groundY - 80, width: 80, height: 10 });
+  }
+  
+  // Update falling bottles
+  obstacles.forEach(obs => {
+    if (obs.type === 'bottle') {
+      obs.y += obs.vy;
+      if (obs.y > groundY) {
+        obs.y = groundY;
+        obs.vy = 0;
+      }
+    }
+  });
+  
+  // Collision detection (y is bottom/feet position)
+  const playerTop = player.y - player.height;
+  for (let obs of obstacles) {
+    const obsWidth = obs.type === 'cart' ? 30 : obs.type === 'noodle' ? 40 : 15;
+    const obsHeight = obs.type === 'cart' ? 20 : obs.type === 'noodle' ? 5 : 25;
+    if (player.x < obs.x + obsWidth &&
+        player.x + player.width > obs.x &&
+        playerTop < obs.y + obsHeight &&
+        player.y > obs.y) {
+      endGame();
+      return;
+    }
+  }
+  
+  for (let laser of lasers) {
+    if (player.x < laser.x + laser.width &&
+        player.x + player.width > laser.x &&
+        playerTop < laser.y + 5 &&
+        player.y > laser.y) {
+      endGame();
+      return;
+    }
+  }
+  
+  // Save checkpoint continuously (every 500 pixels of progress)
+  const levelDistance = 10000; // Longer levels
+  const checkpointX = levelDistance * gameState.currentLevel + 50;
+  
+  // Check if player reached checkpoint flag
+  if (gameState.scrollX >= checkpointX && !checkpointReached) {
+    checkpointReached = true;
+  }
+  
+  // Save checkpoint every 500 pixels of progress
+  if (Math.floor(gameState.scrollX / 500) > Math.floor((gameState.scrollX - gameState.gameSpeed) / 500)) {
+    saveCheckpoint();
+  }
+  
+  // Level progression
+  if (gameState.scrollX > levelDistance * (gameState.currentLevel + 1)) {
+    if (gameState.currentLevel < levels.length - 1) {
+      gameState.currentLevel++;
+      obstacles = [];
+      platforms = [];
+      lasers = [];
+      checkpointReached = false; // Reset for new level
+      const levelNameEl = document.getElementById('levelName');
+      if (levelNameEl) levelNameEl.textContent = levels[gameState.currentLevel].name;
+      // Progress bar will reset to 0% for new level
+      saveCheckpoint(); // Save when entering new level
+    }
+  }
+  
+  updateProgress();
+  
+  // Award points based on obstacles passed and distance (slower update)
+  // Check for passed obstacles
+  obstacles.forEach(obs => {
+    if (obs.x + (obs.type === 'cart' ? 30 : obs.type === 'noodle' ? 40 : 15) < player.x && !obs.passed) {
+      obs.passed = true;
+      obstaclesPassed++;
+      gameState.score += 10; // 10 points per obstacle
+      updateScore();
+    }
+  });
+  
+  // Award points for distance every 500ms (not every frame)
+  if (now - lastScoreUpdate > 500) {
+    gameState.score += 1; // 1 point per 500ms of survival
+    lastScoreUpdate = now;
+    updateScore();
+  }
+}
+
+function draw() {
+  drawBackground();
+  
+  // Draw checkpoint flag at start of current level
+  const levelDistance = 10000; // Longer levels
+  const checkpointX = levelDistance * gameState.currentLevel + 50;
+  const checkpointScreenX = checkpointX - gameState.scrollX;
+  if (checkpointScreenX > -100 && checkpointScreenX < canvas.width + 100) {
+    drawCheckpoint(checkpointScreenX, groundY);
+  }
+  
+  // Draw platforms
+  platforms.forEach(plat => drawPlatform(plat.x, plat.y, plat.width));
+  
+  // Draw lasers
+  lasers.forEach(laser => drawLaser(laser.x, laser.y, laser.width));
+  
+  // Draw obstacles
+  obstacles.forEach(obs => {
+    if (obs.type === 'cart') {
+      drawShoppingCart(obs.x, obs.y);
+    } else if (obs.type === 'bottle') {
+      drawWaterBottle(obs.x, obs.y);
+    } else if (obs.type === 'noodle') {
+      drawNoodle(obs.x, obs.y);
+    }
+  });
+  
+  // Draw player
+  drawStickMan(player.x, player.y);
+}
+
+function jump() {
+  if (player.onGround && gameState.running && !gameState.paused) {
+    player.vy = player.jumpPower;
+    player.onGround = false;
+  }
+}
+
+function gameLoop() {
+  if (!gameState.running) return;
+  update();
+  draw();
+  if (gameState.running && !gameState.paused) {
+    requestAnimationFrame(gameLoop);
+  }
+}
+
+function startGame() {
+  if (!gameState.running) {
+    // Try to load checkpoint, otherwise start fresh
+    const loaded = loadCheckpoint();
+    if (!loaded) {
+      gameState.currentLevel = 0;
+      gameState.score = 0;
+      gameState.scrollX = 0;
+    }
+    
+    gameState.running = true;
+    gameState.paused = false;
+    checkpointReached = gameState.scrollX >= (10000 * gameState.currentLevel + 50);
+    obstacles = [];
+    platforms = [];
+    lasers = [];
+    obstaclesPassed = 0;
+    lastScoreUpdate = Date.now();
+    player.x = 100;
+    player.y = groundY;
+    player.vy = 0;
+    player.onGround = true;
+    const overlay = document.getElementById('gameOverlay');
+    if (overlay) {
+      overlay.classList.remove('show');
+      overlay.style.display = 'none';
+    }
+    const levelNameEl = document.getElementById('levelName');
+    if (levelNameEl && levels[gameState.currentLevel]) {
+      levelNameEl.textContent = levels[gameState.currentLevel].name;
+    }
+    updateScore();
+    updateProgress();
+    gameLoop();
+  }
+}
+
+function pauseGame() {
+  if (gameState.running) {
+    gameState.paused = !gameState.paused;
+    if (!gameState.paused) {
+      gameLoop();
+    }
+  }
+}
+
+function resetGame() {
+  gameState.running = false;
+  gameState.paused = false;
+  gameState.score = 0;
+  gameState.currentLevel = 0;
+  gameState.scrollX = 0;
+  checkpointReached = false;
+  obstacles = [];
+  platforms = [];
+  lasers = [];
+  obstaclesPassed = 0;
+  lastScoreUpdate = Date.now();
+  player.x = 100;
+  player.y = groundY; // y is bottom/feet position
+  player.vy = 0;
+  player.onGround = true;
+  localStorage.removeItem('shopJumper_checkpoint'); // Clear checkpoint on reset
+  const overlay = document.getElementById('gameOverlay');
+  if (overlay) {
+    overlay.classList.remove('show');
+    overlay.style.display = 'none';
+  }
+  const levelNameEl = document.getElementById('levelName');
+  if (levelNameEl) levelNameEl.textContent = levels[0].name;
+  updateScore();
+  updateProgress();
+  draw();
+}
+
+function endGame() {
+  // Save checkpoint before showing game over
+  saveCheckpoint();
+  
+  gameState.running = false;
+  gameState.paused = false;
+  const finalScoreEl = document.getElementById('finalScore');
+  const overlayTitleEl = document.getElementById('overlayTitle');
+  const overlayMessageEl = document.getElementById('overlayMessage');
+  const overlay = document.getElementById('gameOverlay');
+  
+  if (finalScoreEl) finalScoreEl.textContent = gameState.score;
+  if (overlayTitleEl) overlayTitleEl.textContent = 'Game Over';
+  if (overlayMessageEl) overlayMessageEl.textContent = `You scored ${gameState.score} points! Click "Resume from Checkpoint" to continue from your last save.`;
+  
+  draw();
+  
+  if (overlay) {
+    setTimeout(() => {
+      overlay.classList.add('show');
+      overlay.style.display = 'flex';
+      overlay.style.pointerEvents = 'auto';
+    }, 10);
+  }
+}
+
+function updateScore() {
+  const scoreEl = document.getElementById('score');
+  if (scoreEl) scoreEl.textContent = gameState.score;
+}
+
+function saveCheckpoint() {
+  const checkpoint = {
+    level: gameState.currentLevel,
+    score: gameState.score,
+    scrollX: gameState.scrollX
+  };
+  localStorage.setItem('shopJumper_checkpoint', JSON.stringify(checkpoint));
+}
+
+function loadCheckpoint() {
+  const saved = localStorage.getItem('shopJumper_checkpoint');
+  if (saved) {
+    try {
+      const checkpoint = JSON.parse(saved);
+      gameState.currentLevel = checkpoint.level || 0;
+      gameState.score = checkpoint.score || 0;
+      gameState.scrollX = checkpoint.scrollX || 0;
+      
+      const levelNameEl = document.getElementById('levelName');
+      if (levelNameEl && levels[gameState.currentLevel]) {
+        levelNameEl.textContent = levels[gameState.currentLevel].name;
+      }
+      updateScore();
+      updateProgress();
+      return true;
+    } catch (e) {
+      console.error('Error loading checkpoint:', e);
+    }
+  }
+  return false;
+}
+
+function updateProgress() {
+  const levelDistance = 10000; // Longer levels
+  // Calculate progress within current level (0-100%)
+  const levelStartX = levelDistance * gameState.currentLevel;
+  const levelProgressX = gameState.scrollX - levelStartX;
+  const currentProgress = Math.min((levelProgressX / levelDistance) * 100, 100);
+  
+  const progressBar = document.getElementById('progressBar');
+  if (progressBar) {
+    progressBar.style.width = currentProgress + '%';
+  }
+  
+  // Update active label
+  for (let i = 0; i < levels.length; i++) {
+    const label = document.getElementById(`label${i}`);
+    if (label) {
+      if (i === gameState.currentLevel) {
+        label.classList.add('active');
+      } else if (i < gameState.currentLevel) {
+        label.classList.remove('active');
+        label.style.opacity = '0.8';
+      } else {
+        label.classList.remove('active');
+        label.style.opacity = '0.6';
+      }
+    }
+  }
+}
+
+// Controls
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    jump();
+  }
+});
+
+const jumpBtn = document.getElementById('jumpBtn');
+if (jumpBtn) {
+  jumpBtn.addEventListener('click', jump);
+  jumpBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    jump();
+  });
+}
+
+function toggleTheme(){
+  const isLight = document.body.classList.toggle('light');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+  if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';
+  if (themeLabel) themeLabel.textContent = isLight ? 'Light' : 'Dark';
+  localStorage.setItem('kabir_theme', isLight ? 'light' : 'dark');
+}
+function loadTheme(){
+  const saved = localStorage.getItem('kabir_theme');
+  if(saved === 'light'){
+    document.body.classList.add('light');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    if (themeIcon) themeIcon.textContent = '☀️';
+    if (themeLabel) themeLabel.textContent = 'Light';
+  }
+}
+loadTheme();
+
+// Initialize images
+createStickManImage();
+createFlagImage();
+
+updateProgress();
+draw();
+</script>
+</body>
+</html>
